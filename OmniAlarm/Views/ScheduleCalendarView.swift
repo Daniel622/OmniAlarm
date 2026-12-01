@@ -4,9 +4,18 @@ struct ScheduleCalendarView: View {
     @Bindable var store: AlarmStore
     var onEditAlarm: (AlarmItem) -> Void
 
-    @State private var displayedMonthDate: Date = Date()
+    @State private var anchorMonthStart: Date = {
+        let cal = Calendar(identifier: .gregorian)
+        let comps = cal.dateComponents([.year, .month], from: Date())
+        return cal.date(from: comps) ?? Date()
+    }()
+    @State private var monthOffset: Int? = 0
     @State private var selectedDate: Date = Calendar.current.startOfDay(for: Date())
     @State private var showingScheduleRuleHelp: Bool = false
+
+    private var displayedMonthDate: Date {
+        calendar.date(byAdding: .month, value: monthOffset ?? 0, to: anchorMonthStart) ?? anchorMonthStart
+    }
 
     private var calendar: Calendar {
         var cal = Calendar(identifier: .gregorian)
@@ -56,8 +65,10 @@ struct ScheduleCalendarView: View {
                 Menu {
                     Button("回到今天") {
                         let today = calendar.startOfDay(for: Date())
-                        displayedMonthDate = today
-                        selectedDate = today
+                        withAnimation(.snappy(duration: 0.28)) {
+                            monthOffset = 0
+                            selectedDate = today
+                        }
                     }
                     Button("上个月") { shiftMonth(by: -1) }
                     Button("下个月") { shiftMonth(by: 1) }
@@ -168,7 +179,27 @@ struct ScheduleCalendarView: View {
     }
 
     private var monthGridView: some View {
-        let days = generateMonthGridDates()
+        ScrollView(.horizontal, showsIndicators: false) {
+            LazyHStack(spacing: 0) {
+                ForEach(-120...120, id: \.self) { offset in
+                    monthGridPage(for: offset)
+                        .containerRelativeFrame(.horizontal)
+                        .id(offset)
+                }
+            }
+            .scrollTargetLayout()
+        }
+        .scrollTargetBehavior(.paging)
+        .scrollPosition(id: $monthOffset)
+        .frame(height: 362)
+        .onChange(of: monthOffset) { _, _ in
+            UISelectionFeedbackGenerator().selectionChanged()
+        }
+    }
+
+    private func monthGridPage(for offset: Int) -> some View {
+        let monthDate = calendar.date(byAdding: .month, value: offset, to: anchorMonthStart) ?? anchorMonthStart
+        let days = generateMonthGridDates(for: monthDate)
         let columns = Array(repeating: GridItem(.flexible(), spacing: 6), count: 7)
 
         return LazyVGrid(columns: columns, spacing: 10) {
@@ -176,28 +207,11 @@ struct ScheduleCalendarView: View {
                 if let date = dateOpt {
                     dayCell(for: date)
                 } else {
-                    Color.clear.frame(height: 54)
+                    Color.clear.frame(height: 52)
                 }
             }
         }
-        .id(displayedMonthDate)
-        .transition(.opacity)
-        .contentShape(Rectangle())
-        .gesture(
-            DragGesture(minimumDistance: 28, coordinateSpace: .local)
-                .onEnded { value in
-                    let dx = value.translation.width
-                    let dy = value.translation.height
-                    guard abs(dx) > abs(dy) * 1.2 else { return }
-                    withAnimation(.snappy(duration: 0.24)) {
-                        if dx < -32 {
-                            shiftMonth(by: 1)
-                        } else if dx > 32 {
-                            shiftMonth(by: -1)
-                        }
-                    }
-                }
-        )
+        .frame(maxHeight: .infinity, alignment: .top)
     }
 
     private func dayCell(for date: Date) -> some View {
@@ -361,13 +375,15 @@ struct ScheduleCalendarView: View {
     }
 
     private func shiftMonth(by delta: Int) {
-        if let next = calendar.date(byAdding: .month, value: delta, to: displayedMonthDate) {
-            displayedMonthDate = next
+        let current = monthOffset ?? 0
+        let target = max(-120, min(120, current + delta))
+        withAnimation(.snappy(duration: 0.28)) {
+            monthOffset = target
         }
     }
 
-    private func generateMonthGridDates() -> [Date?] {
-        let comps = calendar.dateComponents([.year, .month], from: displayedMonthDate)
+    private func generateMonthGridDates(for monthDate: Date) -> [Date?] {
+        let comps = calendar.dateComponents([.year, .month], from: monthDate)
         guard let firstOfMonth = calendar.date(from: comps),
               let range = calendar.range(of: .day, in: .month, for: firstOfMonth) else {
             return []
@@ -380,6 +396,9 @@ struct ScheduleCalendarView: View {
             if let d = calendar.date(byAdding: .day, value: day - 1, to: firstOfMonth) {
                 cells.append(d)
             }
+        }
+        while cells.count < 42 {
+            cells.append(nil)
         }
         return cells
     }
