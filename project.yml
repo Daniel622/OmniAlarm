@@ -1,0 +1,96 @@
+name: OmniAlarm
+options:
+  bundleIdPrefix: com.personal.omnialarm
+  deploymentTarget:
+    iOS: "26.0"
+  xcodeVersion: "26.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "3.0.0"
+    CURRENT_PROJECT_VERSION: "3"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    GENERATE_INFOPLIST_FILE: NO
+
+targets:
+  OmniAlarm:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: OmniAlarm
+        excludes:
+          - Info.plist
+          - Resources/Sounds/**
+          - Resources/Holidays/**
+      - path: OmniAlarm/Resources/Sounds
+        buildPhase: resources
+      - path: OmniAlarm/Resources/Holidays
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.omnialarm.app
+        PRODUCT_NAME: OmniAlarm
+        INFOPLIST_FILE: OmniAlarm/Info.plist
+        CODE_SIGN_ENTITLEMENTS: OmniAlarm/OmniAlarm.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+    dependencies:
+      - target: OmniAlarmWidgetExtension
+        embed: true
+      - sdk: AlarmKit.framework
+      - sdk: ActivityKit.framework
+      - sdk: AppIntents.framework
+      - sdk: WidgetKit.framework
+      - sdk: BackgroundTasks.framework
+      - sdk: UserNotifications.framework
+      - sdk: AVFoundation.framework
+      - sdk: AudioToolbox.framework
+      - sdk: CoreHaptics.framework
+      - sdk: LocalAuthentication.framework
+      - sdk: libsqlite3.tbd
+
+  OmniAlarmWidgetExtension:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: OmniAlarmWidget
+        excludes:
+          - Info.plist
+      - path: OmniAlarm/Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.omnialarm.app.widgets
+        PRODUCT_NAME: OmniAlarmWidgetExtension
+        INFOPLIST_FILE: OmniAlarmWidget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: OmniAlarmWidget/OmniAlarmWidgetExtension.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        SKIP_INSTALL: YES
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+      - sdk: AlarmKit.framework
+      - sdk: ActivityKit.framework
+      - sdk: AppIntents.framework
+
+  OmniAlarmTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: OmniAlarmTests
+    dependencies:
+      - target: OmniAlarm
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.omnialarm.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/OmniAlarm.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OmniAlarm"
+        BUNDLE_LOADER: "$(TEST_HOST)"

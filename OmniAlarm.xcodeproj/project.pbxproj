@@ -1,0 +1,812 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00DF1A588B4D290CB1BE2474 /* AlarmScheduleCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91FD238E4FCF4669D6648153 /* AlarmScheduleCalculator.swift */; };
+		0802F14219087004672B2086 /* OmniAlarmIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 450D8CFDC2B9855B52FF83B8 /* OmniAlarmIntents.swift */; };
+		083E9A2BD297A59F09B6D070 /* LiquidGlassComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10BD14AF79A4272B09BF09A0 /* LiquidGlassComponents.swift */; };
+		0E81E7F94814E75D687586A2 /* 强力唤醒.caf in Resources */ = {isa = PBXBuildFile; fileRef = 11F8B9D48AB17A07E8D8AF71 /* 强力唤醒.caf */; };
+		0F50CFFCE9B778EE100A0C87 /* BackupTransferDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 058F90382AFD5702606B03BD /* BackupTransferDocument.swift */; };
+		14DC2A7B35043AA7DF89CCC0 /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4F500B57C5EA63D444C4EEA8 /* AppIntents.framework */; };
+		17FCED9763BC1AAB3BF7132F /* AlarmKitEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96FD40D20C96A16C67FF5A66 /* AlarmKitEngine.swift */; };
+		1C6AB2E0473F4CCB58309FAD /* MainContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A6C86F229BD670FA6365402 /* MainContainerView.swift */; };
+		1DE968D3E3B3977BA90234C5 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 397B6B855CB81E6002AFFA56 /* UserNotifications.framework */; };
+		22A6477FFC81A6DFE772AB8E /* BackgroundRefreshManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CA1F4CAF9B832AE3E1487DA /* BackgroundRefreshManager.swift */; };
+		2D54F9CB44C1275E8E0C1AF2 /* AlarmKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 20A7F7E889015D3F452FFADD /* AlarmKit.framework */; };
+		3BDB7EC2FF7D0943914C40B4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C6C057AB0A00C630D0F3D0C4 /* Assets.xcassets */; };
+		3FFB4C6683870E9F9B85CE33 /* 2027.json in Resources */ = {isa = PBXBuildFile; fileRef = A39CCC8EBDE274086707416A /* 2027.json */; };
+		43963ED7A86978DE3F70FF5D /* OKBackupImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54FCB1BE4F5FFE8CE54860E8 /* OKBackupImporter.swift */; };
+		45CFD4A25D9AE381B5CD1993 /* OmniAlarmApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F2C6EE43A618E47171647F /* OmniAlarmApp.swift */; };
+		4A0903D06D84B51719B08860 /* OmniAlarmWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62E773E2E840C71BC2153D36 /* OmniAlarmWidgetBundle.swift */; };
+		4D972265B0802202C1C95C09 /* AlarmTypeSelectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7892C5CF56AD013813E101F /* AlarmTypeSelectorView.swift */; };
+		50CFF984F60AB2791275211E /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3AE236D4BBE74F588F99FBBA /* AVFoundation.framework */; };
+		54466A401193C0137BED6983 /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4F500B57C5EA63D444C4EEA8 /* AppIntents.framework */; };
+		570102561FAAB896AF26EE8A /* 清晨晨曦.caf in Resources */ = {isa = PBXBuildFile; fileRef = 01994DE269F55B56F237416A /* 清晨晨曦.caf */; };
+		5F5E37B39BF50D0629EE5E19 /* CoreHaptics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 93F3133EE0AEA820BA8FBFBD /* CoreHaptics.framework */; };
+		61101E72906F4B87E9A0A13C /* ScheduleCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5468590AD60B90F5A3ADFE0 /* ScheduleCalendarView.swift */; };
+		6BE6161881A993300FDDF1B3 /* HolidayCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2008503688F027FA2BD1EDB8 /* HolidayCalendar.swift */; };
+		6C69AF4B2B29063E20709734 /* AlarmModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFA8FD5EAED5933BE91F33CB /* AlarmModels.swift */; };
+		70C7F22344A9204590602657 /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = EA2480CE89753EDE32AB0107 /* libsqlite3.tbd */; };
+		72D0783828C2FBAECD8C1B54 /* ActivityKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 65C67D16B4C3D4BE2B3403F9 /* ActivityKit.framework */; };
+		7F3A334C0B71F0DF329AE9F3 /* BackgroundTasks.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 738484E22C38E62E8ACD3253 /* BackgroundTasks.framework */; };
+		7F815C8149F41E9E1A8DA615 /* CustomRingtoneImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 581CDEDBD4902EDF6C2EE037 /* CustomRingtoneImporter.swift */; };
+		7FD43075CFED7C54C897486B /* OmniAlarmWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9E7F8D73F8E493EB4DB0C44E /* OmniAlarmWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		81C3D0E862C8CC345547D3A6 /* ActivityKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 65C67D16B4C3D4BE2B3403F9 /* ActivityKit.framework */; };
+		8EE0E4CC8DD9233165BD329B /* OmniAlarmSharedModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13724BC6A2F7C68E81EE748E /* OmniAlarmSharedModels.swift */; };
+		9068BB788ED5A20882C63B35 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 83015821C1404CC380F3EF88 /* WidgetKit.framework */; };
+		9EA45F6D000492D485070B53 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9F765148EDC4E340E60875C6 /* SwiftUI.framework */; };
+		A231495CD994FA93901454BD /* FullScreenRingingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 854DFAE2F865DB5A940235DB /* FullScreenRingingView.swift */; };
+		AED85FFE1FD48BD5775BB1EB /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75527A78F89016EE6406B387 /* HomeView.swift */; };
+		B03A8E870D686C771F4A1CA9 /* 元气铃音.caf in Resources */ = {isa = PBXBuildFile; fileRef = E8265988CFA30E58CBA710AE /* 元气铃音.caf */; };
+		B745DB9BD8F6CFAC33FF6CA1 /* OmniAlarmIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 450D8CFDC2B9855B52FF83B8 /* OmniAlarmIntents.swift */; };
+		C1FBE24290152505E1F21DFC /* 急促雷达强醒.caf in Resources */ = {isa = PBXBuildFile; fileRef = 004882B437FEB71CA788990E /* 急促雷达强醒.caf */; };
+		CF74B68BD22896AFCA17E63F /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 93339639979B7CECC80091C7 /* AudioToolbox.framework */; };
+		D21FD193E22870FB98D29675 /* AlarmScheduleCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AB5F509E3B272B32E7AC4CC /* AlarmScheduleCalculatorTests.swift */; };
+		D2AE17204466B04B32E07F97 /* AlarmKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 20A7F7E889015D3F452FFADD /* AlarmKit.framework */; };
+		E4A2345D6527D2E79E8FAD0E /* ProfileSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BA21F50D3991974D3D023A3 /* ProfileSettingsView.swift */; };
+		E4C8145526CBFBD6123B074A /* OmniAlarmSharedModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13724BC6A2F7C68E81EE748E /* OmniAlarmSharedModels.swift */; };
+		E5973A2CADC812150902DA2A /* 黑白琴键.caf in Resources */ = {isa = PBXBuildFile; fileRef = C9418DC200D7ED4C56D97B9D /* 黑白琴键.caf */; };
+		EF0C30BAA457925198B50B39 /* ReminderHubView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 154CFDCCCF0FD3DF6E784CB7 /* ReminderHubView.swift */; };
+		F20EA332B57E8287A9FD5974 /* 2026.json in Resources */ = {isa = PBXBuildFile; fileRef = 93B0C819A4803505E7DA11D8 /* 2026.json */; };
+		F2166676730FE0307AFB5D34 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 83015821C1404CC380F3EF88 /* WidgetKit.framework */; };
+		F368FAEA4CB03F2D7CB3E6B1 /* LocalAuthentication.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DA94CD6A83F1E4F504F326A2 /* LocalAuthentication.framework */; };
+		FB5BA53857DEED2E55B2AFE2 /* AddEditAlarmView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00CE22A57DACBD1BEE9509 /* AddEditAlarmView.swift */; };
+		FDDF6399DDBA30A9F38BD9F1 /* AlarmStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4143A2294E1AC06503D4C968 /* AlarmStore.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		52592A0B7E866F9FCB0FDDF9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 63B6093E9FD9ECADF64A815A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BCB27E3C9DCAB2844F9E8810;
+			remoteInfo = OmniAlarm;
+		};
+		B9F4258506099E8EFC0C392E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 63B6093E9FD9ECADF64A815A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E2349FC2EE9242CFA4F74112;
+			remoteInfo = OmniAlarmWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C75E6C5C1C8BCCEF527BC87A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				7FD43075CFED7C54C897486B /* OmniAlarmWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		004882B437FEB71CA788990E /* 急促雷达强醒.caf */ = {isa = PBXFileReference; path = "急促雷达强醒.caf"; sourceTree = "<group>"; };
+		01994DE269F55B56F237416A /* 清晨晨曦.caf */ = {isa = PBXFileReference; path = "清晨晨曦.caf"; sourceTree = "<group>"; };
+		058F90382AFD5702606B03BD /* BackupTransferDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupTransferDocument.swift; sourceTree = "<group>"; };
+		0F0BBCF5AA8ADE663B103A20 /* OmniAlarm.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = OmniAlarm.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		10BD14AF79A4272B09BF09A0 /* LiquidGlassComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlassComponents.swift; sourceTree = "<group>"; };
+		10F2C6EE43A618E47171647F /* OmniAlarmApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OmniAlarmApp.swift; sourceTree = "<group>"; };
+		11F8B9D48AB17A07E8D8AF71 /* 强力唤醒.caf */ = {isa = PBXFileReference; path = "强力唤醒.caf"; sourceTree = "<group>"; };
+		13724BC6A2F7C68E81EE748E /* OmniAlarmSharedModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OmniAlarmSharedModels.swift; sourceTree = "<group>"; };
+		154CFDCCCF0FD3DF6E784CB7 /* ReminderHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderHubView.swift; sourceTree = "<group>"; };
+		2008503688F027FA2BD1EDB8 /* HolidayCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolidayCalendar.swift; sourceTree = "<group>"; };
+		20A7F7E889015D3F452FFADD /* AlarmKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AlarmKit.framework; path = System/Library/Frameworks/AlarmKit.framework; sourceTree = SDKROOT; };
+		2A6C86F229BD670FA6365402 /* MainContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainContainerView.swift; sourceTree = "<group>"; };
+		2CA1F4CAF9B832AE3E1487DA /* BackgroundRefreshManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundRefreshManager.swift; sourceTree = "<group>"; };
+		397B6B855CB81E6002AFFA56 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
+		3AE236D4BBE74F588F99FBBA /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		4143A2294E1AC06503D4C968 /* AlarmStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmStore.swift; sourceTree = "<group>"; };
+		450D8CFDC2B9855B52FF83B8 /* OmniAlarmIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OmniAlarmIntents.swift; sourceTree = "<group>"; };
+		4AB5F509E3B272B32E7AC4CC /* AlarmScheduleCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmScheduleCalculatorTests.swift; sourceTree = "<group>"; };
+		4F500B57C5EA63D444C4EEA8 /* AppIntents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppIntents.framework; path = System/Library/Frameworks/AppIntents.framework; sourceTree = SDKROOT; };
+		54FCB1BE4F5FFE8CE54860E8 /* OKBackupImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OKBackupImporter.swift; sourceTree = "<group>"; };
+		581CDEDBD4902EDF6C2EE037 /* CustomRingtoneImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomRingtoneImporter.swift; sourceTree = "<group>"; };
+		62E773E2E840C71BC2153D36 /* OmniAlarmWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OmniAlarmWidgetBundle.swift; sourceTree = "<group>"; };
+		65C67D16B4C3D4BE2B3403F9 /* ActivityKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ActivityKit.framework; path = System/Library/Frameworks/ActivityKit.framework; sourceTree = SDKROOT; };
+		738484E22C38E62E8ACD3253 /* BackgroundTasks.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = BackgroundTasks.framework; path = System/Library/Frameworks/BackgroundTasks.framework; sourceTree = SDKROOT; };
+		75527A78F89016EE6406B387 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		83015821C1404CC380F3EF88 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		854DFAE2F865DB5A940235DB /* FullScreenRingingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullScreenRingingView.swift; sourceTree = "<group>"; };
+		91FD238E4FCF4669D6648153 /* AlarmScheduleCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmScheduleCalculator.swift; sourceTree = "<group>"; };
+		93339639979B7CECC80091C7 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
+		93B0C819A4803505E7DA11D8 /* 2026.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = 2026.json; sourceTree = "<group>"; };
+		93F3133EE0AEA820BA8FBFBD /* CoreHaptics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreHaptics.framework; path = System/Library/Frameworks/CoreHaptics.framework; sourceTree = SDKROOT; };
+		96FD40D20C96A16C67FF5A66 /* AlarmKitEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmKitEngine.swift; sourceTree = "<group>"; };
+		9BA21F50D3991974D3D023A3 /* ProfileSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileSettingsView.swift; sourceTree = "<group>"; };
+		9E7F8D73F8E493EB4DB0C44E /* OmniAlarmWidgetExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = OmniAlarmWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		9F765148EDC4E340E60875C6 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		A39CCC8EBDE274086707416A /* 2027.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = 2027.json; sourceTree = "<group>"; };
+		B5468590AD60B90F5A3ADFE0 /* ScheduleCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleCalendarView.swift; sourceTree = "<group>"; };
+		C6C057AB0A00C630D0F3D0C4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C7892C5CF56AD013813E101F /* AlarmTypeSelectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmTypeSelectorView.swift; sourceTree = "<group>"; };
+		C9418DC200D7ED4C56D97B9D /* 黑白琴键.caf */ = {isa = PBXFileReference; path = "黑白琴键.caf"; sourceTree = "<group>"; };
+		CA059FB0C7E75ED60B0F4C40 /* OmniAlarm.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OmniAlarm.entitlements; sourceTree = "<group>"; };
+		D5A9F47E671FE2C07CFEAE55 /* OmniAlarmTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = OmniAlarmTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D9B3417B3035C70025277B4C /* OmniAlarmWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OmniAlarmWidgetExtension.entitlements; sourceTree = "<group>"; };
+		DA94CD6A83F1E4F504F326A2 /* LocalAuthentication.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = LocalAuthentication.framework; path = System/Library/Frameworks/LocalAuthentication.framework; sourceTree = SDKROOT; };
+		E8265988CFA30E58CBA710AE /* 元气铃音.caf */ = {isa = PBXFileReference; path = "元气铃音.caf"; sourceTree = "<group>"; };
+		EA2480CE89753EDE32AB0107 /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
+		EE00CE22A57DACBD1BEE9509 /* AddEditAlarmView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddEditAlarmView.swift; sourceTree = "<group>"; };
+		FFA8FD5EAED5933BE91F33CB /* AlarmModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmModels.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		433F0C92E4F439F32E53F383 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D2AE17204466B04B32E07F97 /* AlarmKit.framework in Frameworks */,
+				72D0783828C2FBAECD8C1B54 /* ActivityKit.framework in Frameworks */,
+				14DC2A7B35043AA7DF89CCC0 /* AppIntents.framework in Frameworks */,
+				9068BB788ED5A20882C63B35 /* WidgetKit.framework in Frameworks */,
+				7F3A334C0B71F0DF329AE9F3 /* BackgroundTasks.framework in Frameworks */,
+				1DE968D3E3B3977BA90234C5 /* UserNotifications.framework in Frameworks */,
+				50CFF984F60AB2791275211E /* AVFoundation.framework in Frameworks */,
+				CF74B68BD22896AFCA17E63F /* AudioToolbox.framework in Frameworks */,
+				5F5E37B39BF50D0629EE5E19 /* CoreHaptics.framework in Frameworks */,
+				F368FAEA4CB03F2D7CB3E6B1 /* LocalAuthentication.framework in Frameworks */,
+				70C7F22344A9204590602657 /* libsqlite3.tbd in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4C82F01D6DB95C429D835C2E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F2166676730FE0307AFB5D34 /* WidgetKit.framework in Frameworks */,
+				9EA45F6D000492D485070B53 /* SwiftUI.framework in Frameworks */,
+				2D54F9CB44C1275E8E0C1AF2 /* AlarmKit.framework in Frameworks */,
+				81C3D0E862C8CC345547D3A6 /* ActivityKit.framework in Frameworks */,
+				54466A401193C0137BED6983 /* AppIntents.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0355E65337C5A9739E282F8C /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				10BD14AF79A4272B09BF09A0 /* LiquidGlassComponents.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		0F2101683618849822F6C9FF /* OmniAlarmWidget */ = {
+			isa = PBXGroup;
+			children = (
+				62E773E2E840C71BC2153D36 /* OmniAlarmWidgetBundle.swift */,
+				D9B3417B3035C70025277B4C /* OmniAlarmWidgetExtension.entitlements */,
+			);
+			path = OmniAlarmWidget;
+			sourceTree = "<group>";
+		};
+		2BAF7CFB7785D534F4BC70D3 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				96FD40D20C96A16C67FF5A66 /* AlarmKitEngine.swift */,
+				91FD238E4FCF4669D6648153 /* AlarmScheduleCalculator.swift */,
+				4143A2294E1AC06503D4C968 /* AlarmStore.swift */,
+				2CA1F4CAF9B832AE3E1487DA /* BackgroundRefreshManager.swift */,
+				058F90382AFD5702606B03BD /* BackupTransferDocument.swift */,
+				581CDEDBD4902EDF6C2EE037 /* CustomRingtoneImporter.swift */,
+				54FCB1BE4F5FFE8CE54860E8 /* OKBackupImporter.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		3DC426EF8548BFF834AACEE2 /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				C9418DC200D7ED4C56D97B9D /* 黑白琴键.caf */,
+				004882B437FEB71CA788990E /* 急促雷达强醒.caf */,
+				11F8B9D48AB17A07E8D8AF71 /* 强力唤醒.caf */,
+				01994DE269F55B56F237416A /* 清晨晨曦.caf */,
+				E8265988CFA30E58CBA710AE /* 元气铃音.caf */,
+			);
+			name = Sounds;
+			path = OmniAlarm/Resources/Sounds;
+			sourceTree = "<group>";
+		};
+		4304E65FEAA87281573393F4 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				EE00CE22A57DACBD1BEE9509 /* AddEditAlarmView.swift */,
+				C7892C5CF56AD013813E101F /* AlarmTypeSelectorView.swift */,
+				854DFAE2F865DB5A940235DB /* FullScreenRingingView.swift */,
+				75527A78F89016EE6406B387 /* HomeView.swift */,
+				2A6C86F229BD670FA6365402 /* MainContainerView.swift */,
+				9BA21F50D3991974D3D023A3 /* ProfileSettingsView.swift */,
+				154CFDCCCF0FD3DF6E784CB7 /* ReminderHubView.swift */,
+				B5468590AD60B90F5A3ADFE0 /* ScheduleCalendarView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		5B6DA58581306ADD95B8C3DB /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				450D8CFDC2B9855B52FF83B8 /* OmniAlarmIntents.swift */,
+				13724BC6A2F7C68E81EE748E /* OmniAlarmSharedModels.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		70A77DAB3301CB1C4146D444 /* OmniAlarmTests */ = {
+			isa = PBXGroup;
+			children = (
+				4AB5F509E3B272B32E7AC4CC /* AlarmScheduleCalculatorTests.swift */,
+			);
+			path = OmniAlarmTests;
+			sourceTree = "<group>";
+		};
+		74D083843BD0C2992BDEF1AA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0F0BBCF5AA8ADE663B103A20 /* OmniAlarm.app */,
+				D5A9F47E671FE2C07CFEAE55 /* OmniAlarmTests.xctest */,
+				9E7F8D73F8E493EB4DB0C44E /* OmniAlarmWidgetExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		85A357FF73F5D70601BE9040 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				65C67D16B4C3D4BE2B3403F9 /* ActivityKit.framework */,
+				20A7F7E889015D3F452FFADD /* AlarmKit.framework */,
+				4F500B57C5EA63D444C4EEA8 /* AppIntents.framework */,
+				93339639979B7CECC80091C7 /* AudioToolbox.framework */,
+				3AE236D4BBE74F588F99FBBA /* AVFoundation.framework */,
+				738484E22C38E62E8ACD3253 /* BackgroundTasks.framework */,
+				93F3133EE0AEA820BA8FBFBD /* CoreHaptics.framework */,
+				EA2480CE89753EDE32AB0107 /* libsqlite3.tbd */,
+				DA94CD6A83F1E4F504F326A2 /* LocalAuthentication.framework */,
+				9F765148EDC4E340E60875C6 /* SwiftUI.framework */,
+				397B6B855CB81E6002AFFA56 /* UserNotifications.framework */,
+				83015821C1404CC380F3EF88 /* WidgetKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		89DA77CF94A14AE27172AD22 /* Holidays */ = {
+			isa = PBXGroup;
+			children = (
+				93B0C819A4803505E7DA11D8 /* 2026.json */,
+				A39CCC8EBDE274086707416A /* 2027.json */,
+			);
+			name = Holidays;
+			path = OmniAlarm/Resources/Holidays;
+			sourceTree = "<group>";
+		};
+		ACF444032882DC455B968C9E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				C6C057AB0A00C630D0F3D0C4 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		AD8A03ADC3FEAA591BB84C60 /* OmniAlarm */ = {
+			isa = PBXGroup;
+			children = (
+				CA059FB0C7E75ED60B0F4C40 /* OmniAlarm.entitlements */,
+				10F2C6EE43A618E47171647F /* OmniAlarmApp.swift */,
+				0355E65337C5A9739E282F8C /* DesignSystem */,
+				D031CBFCBEECE3E58EC91226 /* Models */,
+				ACF444032882DC455B968C9E /* Resources */,
+				2BAF7CFB7785D534F4BC70D3 /* Services */,
+				5B6DA58581306ADD95B8C3DB /* Shared */,
+				4304E65FEAA87281573393F4 /* Views */,
+			);
+			path = OmniAlarm;
+			sourceTree = "<group>";
+		};
+		C1CB50BC8C579B56E4C50D90 = {
+			isa = PBXGroup;
+			children = (
+				89DA77CF94A14AE27172AD22 /* Holidays */,
+				AD8A03ADC3FEAA591BB84C60 /* OmniAlarm */,
+				70A77DAB3301CB1C4146D444 /* OmniAlarmTests */,
+				0F2101683618849822F6C9FF /* OmniAlarmWidget */,
+				3DC426EF8548BFF834AACEE2 /* Sounds */,
+				85A357FF73F5D70601BE9040 /* Frameworks */,
+				74D083843BD0C2992BDEF1AA /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D031CBFCBEECE3E58EC91226 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				FFA8FD5EAED5933BE91F33CB /* AlarmModels.swift */,
+				2008503688F027FA2BD1EDB8 /* HolidayCalendar.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BCB27E3C9DCAB2844F9E8810 /* OmniAlarm */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3A2B86574F7480E0E0A522AE /* Build configuration list for PBXNativeTarget "OmniAlarm" */;
+			buildPhases = (
+				D401148C0C77D8903F7C23BD /* Sources */,
+				2BC79F50840520DA9C8CD20C /* Resources */,
+				433F0C92E4F439F32E53F383 /* Frameworks */,
+				C75E6C5C1C8BCCEF527BC87A /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AF2ABC476EC49BA486ED8C94 /* PBXTargetDependency */,
+			);
+			name = OmniAlarm;
+			packageProductDependencies = (
+			);
+			productName = OmniAlarm;
+			productReference = 0F0BBCF5AA8ADE663B103A20 /* OmniAlarm.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D92E42FBBBF38EEFAF8B2318 /* OmniAlarmTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 334305D4645564779E231AA5 /* Build configuration list for PBXNativeTarget "OmniAlarmTests" */;
+			buildPhases = (
+				6270EF62E4598F178144FAC2 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BC3F3CB200611395A4B461E5 /* PBXTargetDependency */,
+			);
+			name = OmniAlarmTests;
+			packageProductDependencies = (
+			);
+			productName = OmniAlarmTests;
+			productReference = D5A9F47E671FE2C07CFEAE55 /* OmniAlarmTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E2349FC2EE9242CFA4F74112 /* OmniAlarmWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BD06C186D56DE539832EDE44 /* Build configuration list for PBXNativeTarget "OmniAlarmWidgetExtension" */;
+			buildPhases = (
+				456F63F0A6B5EA971EC9F975 /* Sources */,
+				4C82F01D6DB95C429D835C2E /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OmniAlarmWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = OmniAlarmWidgetExtension;
+			productReference = 9E7F8D73F8E493EB4DB0C44E /* OmniAlarmWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		63B6093E9FD9ECADF64A815A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					BCB27E3C9DCAB2844F9E8810 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					D92E42FBBBF38EEFAF8B2318 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					E2349FC2EE9242CFA4F74112 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 005D8428FB919AFDFDA36A02 /* Build configuration list for PBXProject "OmniAlarm" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = C1CB50BC8C579B56E4C50D90;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 74D083843BD0C2992BDEF1AA /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BCB27E3C9DCAB2844F9E8810 /* OmniAlarm */,
+				E2349FC2EE9242CFA4F74112 /* OmniAlarmWidgetExtension */,
+				D92E42FBBBF38EEFAF8B2318 /* OmniAlarmTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2BC79F50840520DA9C8CD20C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F20EA332B57E8287A9FD5974 /* 2026.json in Resources */,
+				3FFB4C6683870E9F9B85CE33 /* 2027.json in Resources */,
+				3BDB7EC2FF7D0943914C40B4 /* Assets.xcassets in Resources */,
+				B03A8E870D686C771F4A1CA9 /* 元气铃音.caf in Resources */,
+				0E81E7F94814E75D687586A2 /* 强力唤醒.caf in Resources */,
+				C1FBE24290152505E1F21DFC /* 急促雷达强醒.caf in Resources */,
+				570102561FAAB896AF26EE8A /* 清晨晨曦.caf in Resources */,
+				E5973A2CADC812150902DA2A /* 黑白琴键.caf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		456F63F0A6B5EA971EC9F975 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0802F14219087004672B2086 /* OmniAlarmIntents.swift in Sources */,
+				E4C8145526CBFBD6123B074A /* OmniAlarmSharedModels.swift in Sources */,
+				4A0903D06D84B51719B08860 /* OmniAlarmWidgetBundle.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6270EF62E4598F178144FAC2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D21FD193E22870FB98D29675 /* AlarmScheduleCalculatorTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D401148C0C77D8903F7C23BD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FB5BA53857DEED2E55B2AFE2 /* AddEditAlarmView.swift in Sources */,
+				17FCED9763BC1AAB3BF7132F /* AlarmKitEngine.swift in Sources */,
+				6C69AF4B2B29063E20709734 /* AlarmModels.swift in Sources */,
+				00DF1A588B4D290CB1BE2474 /* AlarmScheduleCalculator.swift in Sources */,
+				FDDF6399DDBA30A9F38BD9F1 /* AlarmStore.swift in Sources */,
+				4D972265B0802202C1C95C09 /* AlarmTypeSelectorView.swift in Sources */,
+				22A6477FFC81A6DFE772AB8E /* BackgroundRefreshManager.swift in Sources */,
+				0F50CFFCE9B778EE100A0C87 /* BackupTransferDocument.swift in Sources */,
+				7F815C8149F41E9E1A8DA615 /* CustomRingtoneImporter.swift in Sources */,
+				A231495CD994FA93901454BD /* FullScreenRingingView.swift in Sources */,
+				6BE6161881A993300FDDF1B3 /* HolidayCalendar.swift in Sources */,
+				AED85FFE1FD48BD5775BB1EB /* HomeView.swift in Sources */,
+				083E9A2BD297A59F09B6D070 /* LiquidGlassComponents.swift in Sources */,
+				1C6AB2E0473F4CCB58309FAD /* MainContainerView.swift in Sources */,
+				43963ED7A86978DE3F70FF5D /* OKBackupImporter.swift in Sources */,
+				45CFD4A25D9AE381B5CD1993 /* OmniAlarmApp.swift in Sources */,
+				B745DB9BD8F6CFAC33FF6CA1 /* OmniAlarmIntents.swift in Sources */,
+				8EE0E4CC8DD9233165BD329B /* OmniAlarmSharedModels.swift in Sources */,
+				E4A2345D6527D2E79E8FAD0E /* ProfileSettingsView.swift in Sources */,
+				EF0C30BAA457925198B50B39 /* ReminderHubView.swift in Sources */,
+				61101E72906F4B87E9A0A13C /* ScheduleCalendarView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AF2ABC476EC49BA486ED8C94 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E2349FC2EE9242CFA4F74112 /* OmniAlarmWidgetExtension */;
+			targetProxy = B9F4258506099E8EFC0C392E /* PBXContainerItemProxy */;
+		};
+		BC3F3CB200611395A4B461E5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BCB27E3C9DCAB2844F9E8810 /* OmniAlarm */;
+			targetProxy = 52592A0B7E866F9FCB0FDDF9 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		43CCE18173742F47417D60BF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.omnialarm.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OmniAlarm.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OmniAlarm";
+			};
+			name = Debug;
+		};
+		46C015F3E38B7FBEB54BB5F1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 3.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		5324854AE3606C681EDA8A1D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = OmniAlarmWidget/OmniAlarmWidgetExtension.entitlements;
+				INFOPLIST_FILE = OmniAlarmWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.omnialarm.app.widgets;
+				PRODUCT_NAME = OmniAlarmWidgetExtension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		61EA5B7EEF7C112BA44FCDB4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 3.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		766560B65C4637F010A5118C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.omnialarm.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OmniAlarm.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OmniAlarm";
+			};
+			name = Release;
+		};
+		E00225D1D5C7EF297F46173E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = OmniAlarm/OmniAlarm.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = OmniAlarm/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.omnialarm.app;
+				PRODUCT_NAME = OmniAlarm;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		E89F5A021E8D2BBC1977A8FD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = OmniAlarmWidget/OmniAlarmWidgetExtension.entitlements;
+				INFOPLIST_FILE = OmniAlarmWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.omnialarm.app.widgets;
+				PRODUCT_NAME = OmniAlarmWidgetExtension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		FFE301671920A12509E96BFA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = OmniAlarm/OmniAlarm.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = OmniAlarm/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.personal.omnialarm.app;
+				PRODUCT_NAME = OmniAlarm;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		005D8428FB919AFDFDA36A02 /* Build configuration list for PBXProject "OmniAlarm" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				46C015F3E38B7FBEB54BB5F1 /* Debug */,
+				61EA5B7EEF7C112BA44FCDB4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		334305D4645564779E231AA5 /* Build configuration list for PBXNativeTarget "OmniAlarmTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				43CCE18173742F47417D60BF /* Debug */,
+				766560B65C4637F010A5118C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3A2B86574F7480E0E0A522AE /* Build configuration list for PBXNativeTarget "OmniAlarm" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FFE301671920A12509E96BFA /* Debug */,
+				E00225D1D5C7EF297F46173E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BD06C186D56DE539832EDE44 /* Build configuration list for PBXNativeTarget "OmniAlarmWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5324854AE3606C681EDA8A1D /* Debug */,
+				E89F5A021E8D2BBC1977A8FD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 63B6093E9FD9ECADF64A815A /* Project object */;
+}

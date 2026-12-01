@@ -1,0 +1,25 @@
+# Xcode & Swift
+build/
+DerivedData/
+dist/
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+*.hmap
+*.xccheckout
+*.scmblueprint
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Secrets & Local Env
+*.p12
+*.mobileprovision
+*.cer
+.env
