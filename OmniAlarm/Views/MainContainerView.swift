@@ -10,29 +10,39 @@ struct MainContainerView: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            Group {
-                switch selectedTab {
-                case .home:
-                    HomeView(
-                        store: store,
-                        onEditAlarm: { alarm in editingAlarm = alarm },
-                        onAddQuick: { handlePlusButtonTapped() }
-                    )
-                case .schedule:
-                    ScheduleCalendarView(
-                        store: store,
-                        onEditAlarm: { alarm in editingAlarm = alarm }
-                    )
-                case .reminder:
-                    ReminderHubView(store: store)
-                case .profile:
-                    ProfileSettingsView(
-                        store: store,
-                        openSettingsImmediately: openSettingsOnAppear
-                    )
-                }
+            ZStack {
+                HomeView(
+                    store: store,
+                    onEditAlarm: { alarm in editingAlarm = alarm },
+                    onAddQuick: { handlePlusButtonTapped() }
+                )
+                .opacity(selectedTab == .home ? 1 : 0)
+                .offset(x: tabOffset(for: .home))
+                .allowsHitTesting(selectedTab == .home)
+
+                ScheduleCalendarView(
+                    store: store,
+                    onEditAlarm: { alarm in editingAlarm = alarm }
+                )
+                .opacity(selectedTab == .schedule ? 1 : 0)
+                .offset(x: tabOffset(for: .schedule))
+                .allowsHitTesting(selectedTab == .schedule)
+
+                ReminderHubView(store: store)
+                    .opacity(selectedTab == .reminder ? 1 : 0)
+                    .offset(x: tabOffset(for: .reminder))
+                    .allowsHitTesting(selectedTab == .reminder)
+
+                ProfileSettingsView(
+                    store: store,
+                    openSettingsImmediately: openSettingsOnAppear
+                )
+                .opacity(selectedTab == .profile ? 1 : 0)
+                .offset(x: tabOffset(for: .profile))
+                .allowsHitTesting(selectedTab == .profile)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .animation(.spring(response: 0.32, dampingFraction: 0.86), value: selectedTab)
 
             LiquidGlassTabBar(
                 selectedTab: $selectedTab,
@@ -96,6 +106,14 @@ struct MainContainerView: View {
         }
     }
 
+    private func tabOffset(for tab: AppTab) -> CGFloat {
+        let all = AppTab.allCases
+        guard let curIdx = all.firstIndex(of: selectedTab),
+              let tabIdx = all.firstIndex(of: tab) else { return 0 }
+        if curIdx == tabIdx { return 0 }
+        return tabIdx < curIdx ? -18 : 18
+    }
+
     private func handlePlusButtonTapped() {
         if store.settings.skipTypePickerOnAdd {
             openNewAlarmEditor(presetType: store.settings.lastSelectedAlarmType)
@@ -106,9 +124,12 @@ struct MainContainerView: View {
 
     private func openNewAlarmEditor(presetType: AlarmType? = nil, useAlarmKitOverride: Bool? = nil) {
         var draft = AlarmItem()
-        let nowComps = Calendar.current.dateComponents([.hour, .minute], from: Date().addingTimeInterval(300))
-        draft.hour = nowComps.hour ?? 7
-        draft.minute = nowComps.minute ?? 30
+        let now = Date()
+        let cal = Calendar.current
+        let nowComps = cal.dateComponents([.year, .month, .day, .hour, .minute], from: now)
+        draft.hour = nowComps.hour ?? 0
+        draft.minute = nowComps.minute ?? 0
+        draft.specificDate = cal.date(from: nowComps) ?? now
         if store.settings.defaultDisablePowerMode {
             draft.powerMode = false
         }

@@ -123,28 +123,36 @@ struct DualOptionPillSwitch: View {
     }
 }
 
-/// 底部悬浮 `+` 按钮 + 液态玻璃胶囊四栏导航栏
+/// 底部悬浮 `+` 按钮 + 液态玻璃胶囊四栏导航栏（含滑块灵动过渡与图标微动效）
 struct LiquidGlassTabBar: View {
     @Binding var selectedTab: AppTab
     var onAddTapped: () -> Void
+    @Namespace private var tabPillNamespace
 
     var body: some View {
-        VStack(spacing: 8) {
-            Button(action: onAddTapped) {
+        VStack(spacing: 10) {
+            Button {
+                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                onAddTapped()
+            } label: {
                 Image(systemName: "plus")
-                    .font(.system(size: 24, weight: .regular))
+                    .font(.system(size: 24, weight: .medium))
                     .foregroundStyle(.white)
-                    .frame(width: 50, height: 50)
+                    .frame(width: 52, height: 52)
                     .background(
                         Circle()
                             .fill(
                                 LinearGradient(
-                                    colors: [Color(red: 0.24, green: 0.52, blue: 0.96), Color(red: 0.16, green: 0.42, blue: 0.90)],
+                                    colors: [Color(red: 0.25, green: 0.54, blue: 0.98), Color(red: 0.14, green: 0.40, blue: 0.90)],
                                     startPoint: .topLeading,
                                     endPoint: .bottomTrailing
                                 )
                             )
-                            .shadow(color: Color.blue.opacity(0.35), radius: 8, y: 4)
+                            .overlay(
+                                Circle()
+                                    .stroke(Color.white.opacity(0.35), lineWidth: 1)
+                            )
+                            .shadow(color: Color.blue.opacity(0.36), radius: 10, y: 5)
                     )
             }
             .buttonStyle(.plain)
@@ -153,13 +161,16 @@ struct LiquidGlassTabBar: View {
                 ForEach(AppTab.allCases) { tab in
                     let isSelected = (selectedTab == tab)
                     Button {
-                        withAnimation(.snappy(duration: 0.22)) {
+                        guard selectedTab != tab else { return }
+                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                        withAnimation(.spring(response: 0.32, dampingFraction: 0.82)) {
                             selectedTab = tab
                         }
                     } label: {
                         VStack(spacing: 3) {
                             Image(systemName: isSelected ? tab.activeSymbolName : tab.symbolName)
                                 .font(.system(size: 18, weight: isSelected ? .semibold : .regular))
+                                .symbolEffect(.bounce.up, value: isSelected)
                             Text(tab.rawValue)
                                 .font(.system(size: 11, weight: isSelected ? .semibold : .medium))
                         }
@@ -169,9 +180,15 @@ struct LiquidGlassTabBar: View {
                         .background {
                             if isSelected {
                                 Capsule()
-                                    .fill(Color(.systemGray5).opacity(0.9))
+                                    .fill(Color.blue.opacity(0.12))
+                                    .overlay(
+                                        Capsule()
+                                            .stroke(Color.blue.opacity(0.18), lineWidth: 0.6)
+                                    )
+                                    .matchedGeometryEffect(id: "ACTIVE_TAB_PILL", in: tabPillNamespace)
                             }
                         }
+                        .contentShape(Capsule())
                     }
                     .buttonStyle(.plain)
                 }
@@ -182,9 +199,9 @@ struct LiquidGlassTabBar: View {
                     .fill(.ultraThinMaterial)
                     .overlay(
                         Capsule()
-                            .stroke(Color.white.opacity(0.65), lineWidth: 0.8)
+                            .stroke(Color.white.opacity(0.70), lineWidth: 0.9)
                     )
-                    .shadow(color: .black.opacity(0.09), radius: 14, y: 5)
+                    .shadow(color: .black.opacity(0.10), radius: 16, y: 6)
             )
         }
         .padding(.horizontal, 18)

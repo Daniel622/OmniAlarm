@@ -11,6 +11,7 @@ struct AddEditAlarmView: View {
     @State private var showingCustomWeekdaySheet: Bool = false
     @State private var showingTypeSelectorSheet: Bool = false
     @State private var showingSoundFileImporter: Bool = false
+    @State private var showingRingtonePickerSheet: Bool = false
 
     init(store: AlarmStore, existingAlarm: AlarmItem?, initialDraft: AlarmItem?) {
         self.store = store
@@ -76,6 +77,19 @@ struct AddEditAlarmView: View {
                 showingTypeSelectorSheet = false
             }
         }
+        .sheet(isPresented: $showingRingtonePickerSheet) {
+            RingtonePickerSheet(
+                selectedSound: $draft.soundName,
+                volume: draft.volume,
+                onImportAudio: {
+                    showingRingtonePickerSheet = false
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+                        showingSoundFileImporter = true
+                    }
+                }
+            )
+            .presentationDetents([.medium, .large])
+        }
         .fileImporter(
             isPresented: $showingSoundFileImporter,
             allowedContentTypes: [.audio],
@@ -123,6 +137,16 @@ struct AddEditAlarmView: View {
             Spacer()
 
             Button {
+                if draft.type == .specificDate {
+                    var comps = Calendar.current.dateComponents([.year, .month, .day], from: draft.specificDate)
+                    comps.hour = draft.hour
+                    comps.minute = draft.minute
+                    comps.second = 0
+                    if let syncedDate = Calendar.current.date(from: comps) {
+                        draft.specificDate = syncedDate
+                    }
+                }
+                AlarmKitEngine.shared.stopAudioPreview()
                 store.upsertAlarm(draft)
                 dismiss()
             } label: {
@@ -301,40 +325,27 @@ struct AddEditAlarmView: View {
             // Type-specific rows
             typeSpecificRows
 
-            // 闹钟名称
-            formRow(title: "闹钟名称") {
-                TextField("请输入闹钟名称", text: $draft.title)
+            // 闹钟名称（支持回车多行输入）
+            HStack(alignment: .top, spacing: 12) {
+                Text("闹钟名称")
+                    .font(.body)
+                    .padding(.top, 2)
+                Spacer()
+                TextField("请输入闹钟名称", text: $draft.title, axis: .vertical)
                     .multilineTextAlignment(.trailing)
                     .font(.subheadline)
+                    .lineLimit(1...6)
+                    .submitLabel(.return)
             }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
 
             Divider().padding(.leading, 16)
 
-            // 铃声（支持内置音效 + Library/Sounds 自定义导入铃声）
+            // 铃声（点击弹出独立铃声试听与选择页，实时绑定到 draft.soundName）
             formRow(title: "铃声") {
-                Menu {
-                    Section("可用铃声") {
-                        ForEach(AlarmItem.allAvailableSounds(), id: \.self) { sound in
-                            Button {
-                                draft.soundName = sound
-                                AlarmKitEngine.shared.previewSoundFile(sound, volume: draft.volume)
-                            } label: {
-                                HStack {
-                                    Text(sound)
-                                    if draft.soundName == sound {
-                                        Image(systemName: "checkmark")
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    Section {
-                        Button {
-                            showingSoundFileImporter = true
-                        } label: {
-                            Label("从「文件」导入音乐铃声...", systemImage: "folder.badge.plus")
-                        }
-                    }
+                Button {
+                    showingRingtonePickerSheet = true
                 } label: {
                     HStack(spacing: 4) {
                         Text(draft.soundName)
@@ -345,6 +356,7 @@ struct AddEditAlarmView: View {
                             .foregroundStyle(.tertiary)
                     }
                 }
+                .buttonStyle(.plain)
             }
 
             if draft.type == .monthly || draft.type == .annual {
@@ -781,6 +793,65 @@ struct ShiftSlotEditorSheet: View {
             }
             .navigationTitle("轮班第 \(slot.dayIndex) 天设置")
             .navigationBarTitleDisplayMode(.inline)
+        }
+    }
+}
+
+/// 独立铃声选择与试听弹窗：点击即试听并选中，确保每次保存均可靠携带所选铃声
+private struct RingtonePickerSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    @Binding var selectedSound: String
+    let volume: Double
+    var onImportAudio: () -> Void
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section("可用铃声（点击试听并选中）") {
+                    ForEach(AlarmItem.allAvailableSounds(), id: \.self) { sound in
+                        Button {
+                            selectedSound = sound
+                            AlarmKitEngine.shared.previewSoundFile(sound, volume: volume)
+                        } label: {
+                            HStack(spacing: 10) {
+                                Image(systemName: sound == AlarmItem.systemDefaultSoundName ? "bell.badge.fill" : "music.note")
+                                    .foregroundStyle(selectedSound == sound ? .blue : .secondary)
+                                Text(sound)
+                                    .foregroundStyle(.primary)
+                                Spacer()
+                                if selectedSound == sound {
+                                    Image(systemName: "checkmark.circle.fill")
+                                        .foregroundStyle(.blue)
+                                }
+                            }
+                        }
+                    }
+                }
+
+                Section {
+                    Button {
+                        AlarmKitEngine.shared.stopAudioPreview()
+                        onImportAudio()
+                    } label: {
+                        Label("从「文件」导入音乐铃声...", systemImage: "folder.badge.plus")
+                            .foregroundStyle(.blue)
+                    }
+                }
+            }
+            .navigationTitle("选择铃声")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("完成") {
+                        AlarmKitEngine.shared.stopAudioPreview()
+                        dismiss()
+                    }
+                    .bold()
+                }
+            }
+            .onDisappear {
+                AlarmKitEngine.shared.stopAudioPreview()
+            }
         }
     }
 }

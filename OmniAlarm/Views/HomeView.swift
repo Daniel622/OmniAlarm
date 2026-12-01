@@ -449,7 +449,7 @@ struct HomeView: View {
                 } label: {
                     Text(cardDescriptionAttributed(for: alarm, isDisabled: isDisabledStyle))
                         .font(.subheadline)
-                        .lineLimit(2)
+                        .lineLimit(5)
                         .multilineTextAlignment(.leading)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
